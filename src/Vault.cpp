@@ -1,6 +1,8 @@
 #include<iostream>
 #include<fstream>
+#include "../include/json.hpp"
 #include"../include/Vault.h"
+using ordered_json = nlohmann::ordered_json;
 using namespace std;
 
 void VaultMenu::showMenu(){
@@ -39,44 +41,108 @@ void VaultMenu::AddSecret(){
     string temp;
     while(true){
         getline(cin,temp);
-        if(temp=="END")
+        if(temp=="END" || temp=="end")
             break;
         content.append(temp);
         content.append("\n");
     }
-    ofstream file("data/"+username+"/vault.dat",ios::app);
-    if(file.is_open()){
-        file<<"Title: "<<title<<"\n";
-        file<<"Category: "<<category<<"\n";
-        file<<"Content:\n"<<content<<"\n";
-        file<<"--------------------\n";
-        file.close();
-        cout<<"Secret added successfully.\n";
-    }else{
-        cout<<"Error: Unable to open vault file.";
+    ifstream input("data/" + username + "/vault.json");
+
+    if (!input.is_open()) {
+        cout << "Error: Unable to open vault file.\n";
+        return;
     }
+
+    ordered_json vault;
+    input >> vault;
+    input.close();
+
+    
+    ordered_json  secret;
+    secret["title"] = title;
+    secret["category"] = category;
+    secret["content"] = content;
+
+    
+    vault["secrets"].push_back(secret);
+
+   
+    ofstream output("data/" + username + "/vault.json");
+
+    if (!output.is_open()) {
+        cout << "Error: Unable to save vault file.\n";
+        return;
+    }
+
+    output << setw(4) << vault;
+    output.close();
+
+    cout << "Secret added successfully.\n";
 }
 
 void VaultMenu::ViewSecret(){
-    string line;
-    ifstream file("data/"+username+"/vault.dat");
+    ifstream file("data/"+username+"/vault.json");
     if(!file.is_open()){
         cout<<"Error: Unable to open vault file.";
         return;
-    }else if(!getline(file,line)){
+    }
+    ordered_json vault;
+    file>>vault;
+    file.close();
+    if(vault["secrets"].empty()){
         cout << "Vault is empty.\n";
         return;
-    }else{
-        cout<<line<<"\n";
-        while(getline(file,line)){
-            cout<<line<<"\n";
-        }
-    }    
-    file.close();
+   }
+    for (auto &secret : vault["secrets"]){
+       cout << "Title    : " << secret["title"] << '\n';
+       cout << "Category : " << secret["category"] << '\n';
+       cout << "Content:\n";
+       cout << secret["content"].get<string>();
+       cout << "--------------------------\n";
+    }
 }
 
 void VaultMenu::DeleteSecret(){
-    cout << "Delete Credential\n";
+    ifstream file("data/"+username+"/vault.json");
+    if(!file.is_open()){
+        cout<<"Error: Unable to open vault file.";
+        return;
+    }
+
+    ordered_json vault;
+    file>>vault;
+    file.close();
+
+    if(vault["secrets"].empty()){
+        cout << "Vault is empty. No secrets to delete.\n";
+        return;
+    }
+
+    string titleToDelete;
+    cin.ignore();
+    cout << "Enter the title of the secret to delete: ";
+    getline(cin, titleToDelete);
+    bool found = false;
+    for(int i=0; i<vault["secrets"].size();i++){
+       if(vault["secrets"][i]["title"] == titleToDelete){
+            vault["secrets"].erase(vault["secrets"].begin() +i);
+            cout<<"Secret deleted successfully.\n";
+            found = true;
+           
+            break;
+       }
+    }
+    if(found){
+         ofstream output("data/" + username + "/vault.json");
+            if (!output.is_open()) {
+                cout << "Error: Unable to save vault file.\n";
+                return;
+            }
+            output << setw(4) << vault;
+            output.close();
+    }else{
+        cout<<"Secret with the title '"<<titleToDelete<<"' not found.\n";
+    }
 }
 
 void VaultMenu::LogOut(){
@@ -85,4 +151,16 @@ void VaultMenu::LogOut(){
 
 VaultMenu::VaultMenu(string user){
     username=user;
+}
+
+void VaultMenu::testJSON() {
+    ifstream file("data/" + username + "/vault.json");
+
+    if (!file.is_open()) {
+        cout << "Unable to open file.\n";
+        return;
+    }
+
+    ordered_json vault;
+    file >> vault;
 }

@@ -2,8 +2,9 @@
 #include <iostream>
 #include <filesystem>
 #include <string>
-
+#include "../include/json.hpp"
 using namespace std;
+using json = nlohmann::json;
 #include"../include/Vault.h"
 #include "../include/UserManager.h"
 #include "../include/AuthManager.h"
@@ -23,8 +24,10 @@ void UserManager::createUser(){
     }else{
         fs::create_directories("data/"+username);
         // ofstream masterFile("data/"+username+"/master.hash");
-        ofstream vaultFile("data/"+username+"/vault.dat");
-        
+        ofstream vaultFile("data/"+username+"/vault.json");
+        json vault;
+        vault["secrets"]=json::array();
+        vaultFile << setw(4) << vault;
         AuthManager A;
         A.createMasterPass(username);
         // masterFile.close();

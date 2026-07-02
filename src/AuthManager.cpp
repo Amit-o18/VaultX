@@ -64,7 +64,7 @@ void AuthManager::createMasterPass(string username)
 bool AuthManager::verifyPass(string username)
 {
     string masterPath="data/"+username+"/master.hash";
-    string vaultPath="data/"+username+"/vault.dat";
+    string vaultPath="data/"+username+"/vault.json";
     ifstream file(masterPath);    
     string existPass = "";
     if (file.is_open())

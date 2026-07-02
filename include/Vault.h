@@ -10,4 +10,5 @@ class VaultMenu{
         void ViewSecret();
         void DeleteSecret();
         void LogOut();
+        void testJSON();
 };
