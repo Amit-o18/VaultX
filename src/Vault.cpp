@@ -1,34 +1,11 @@
 #include<iostream>
 #include<fstream>
+#include "../include/Vault.h"
 #include "../include/json.hpp"
-#include"../include/Vault.h"
 using ordered_json = nlohmann::ordered_json;
 using namespace std;
 
-void VaultMenu::showMenu(){
-    int choice=0;
-    while(choice!=4){
-        cout<<"1. Add Credential. "<<endl;
-        cout<<"2. View Credential. "<<endl;
-        cout<<"3. Delete Credential. "<<endl;
-        cout<<"4. Log Out. "<<endl;
-        
-        cout<<"Enter Your Choice: ";
-        cin>>choice;
-        switch(choice){
-            case 1:AddSecret();
-            break;
-            case 2:ViewSecret();
-            break;
-            case 3:DeleteSecret();
-            break;
-            case 4:LogOut();
-            break;
-            default:
-            cout<<"Invalid choice\nTry Again.";
-        }
-    }
-}
+
 
 void VaultMenu::AddSecret(){
     string title,category,content;
@@ -80,6 +57,8 @@ void VaultMenu::AddSecret(){
     cout << "Secret added successfully.\n";
 }
 
+
+
 void VaultMenu::ViewSecret(){
     ifstream file("data/"+username+"/vault.json");
     if(!file.is_open()){
@@ -101,6 +80,9 @@ void VaultMenu::ViewSecret(){
        cout << "--------------------------\n";
     }
 }
+
+
+
 
 void VaultMenu::DeleteSecret(){
     ifstream file("data/"+username+"/vault.json");
@@ -145,22 +127,103 @@ void VaultMenu::DeleteSecret(){
     }
 }
 
+
+
+
+
 void VaultMenu::LogOut(){
     cout << "Logged Out\n";
 }
+
+
 
 VaultMenu::VaultMenu(string user){
     username=user;
 }
 
-void VaultMenu::testJSON() {
-    ifstream file("data/" + username + "/vault.json");
 
-    if (!file.is_open()) {
-        cout << "Unable to open file.\n";
+
+
+void VaultMenu::editSecret(){
+    ifstream file("data/"+username+"/vault.json");
+     if(!file.is_open()){
+        cout<<"Error: Unable to open vault file.";
         return;
     }
 
     ordered_json vault;
-    file >> vault;
+    file>>vault;
+    file.close();
+
+    if(vault["secrets"].empty()){
+        cout << "Vault is empty. No secrets to edit.\n";
+        return;
+    }
+
+    string titleToEdit;
+    cin.ignore();
+    cout << "Enter the title of the secret to edit: ";
+    getline(cin, titleToEdit);
+
+    bool found = false;
+
+    for(int i=0;i<vault["secrets"].size();i++){
+        if(vault["secrets"][i]["title"] == titleToEdit){
+            found = true;
+            cout << "\nCurrent Secret\n";
+            cout << "Title    : " << vault["secrets"][i]["title"] << '\n';
+            cout << "Category : " << vault["secrets"][i]["category"] << '\n';
+            cout << "Content:\n";
+            cout << vault["secrets"][i]["content"].get<string>();
+
+
+            string newTitle, newCategory, newContent;
+            cout << "Enter new title (leave empty to keep current): ";
+            getline(cin, newTitle);
+            cout << "Enter new category (leave empty to keep current): ";
+            getline(cin, newCategory);
+            cout << "Enter new content (Type END to finish): ";
+            string temp;
+            while(true){
+                getline(cin,temp);
+                if(temp=="END" || temp=="end")
+                    break;
+                newContent.append(temp);
+                newContent.append("\n");
+            }
+
+            if(!newTitle.empty()){
+                vault["secrets"][i]["title"]=newTitle;
+            } 
+
+            if(!newCategory.empty()){
+                vault["secrets"][i]["category"]=newCategory;
+            }
+
+            if(!newContent.empty()){
+                vault["secrets"][i]["content"]=newContent;
+            }
+            break;
+        }
+    }
+            if(found){
+                ofstream file("data/"+username+"/vault.json");
+                if(!file.is_open()){
+                    cout<<"Error: Unable to save vault file.";
+                    return;
+                }
+                file<<setw(4)<<vault;
+                file.close();
+                cout<<"Secret updated successfully.\n";
+            }else{
+                cout<<"Secret with the title '"<<titleToEdit<<"' not found.\n";
+            }
+}
+
+
+
+
+
+void VaultMenu::searchSecret(){
+
 }

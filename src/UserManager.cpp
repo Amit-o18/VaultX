@@ -6,6 +6,7 @@
 using namespace std;
 using json = nlohmann::json;
 #include"../include/Vault.h"
+#include "../include/vaultMenu.h"
 #include "../include/UserManager.h"
 #include "../include/AuthManager.h"
 
@@ -46,7 +47,8 @@ void UserManager::loginUser(){
         if(A.verifyPass(username)){
             cout<<"Login Successful!\n";
             VaultMenu V(username);
-            V.showMenu();
+            VaultMenuUI menu;
+            menu.runVaultMenu(V);
         }else{
             cout<<"Login Failed!\n";
         }

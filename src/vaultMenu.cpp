@@ -1,16 +1,17 @@
 #include <iostream>
-#include "../include/Menu.h"
+#include "../include/vaultMenu.h"
+#include "../include/Vault.h"
 using namespace std;
 
-void Menu::displayMenu()
+void VaultMenuUI::displayVaultMenu()
 {
     cout << "--------------------\n--------------------";
-    cout << "          VaultX" << endl;
+    cout << "\n      VaultX" << endl;
     cout << "--------------------\n--------------------";
-    cout << "\n1. Add Credential\n2. View Credentials\n3. Search Credential\n4. Delete Credential\n5. Exit";
+    cout << "\n1. Add Credential\n2. View Credentials\n3. Search Credential\n4. Delete Credential\n5. Edit Credential\n6. Log Out\n";
 }
 
-int Menu::getChoice()
+int VaultMenuUI::getVaultChoice()
 {
     int choice;
     cout << "Enter Your Choice: ";
@@ -18,29 +19,37 @@ int Menu::getChoice()
     return choice;
 }
 
-void Menu::run()
+void VaultMenuUI::runVaultMenu(VaultMenu &vault)
 {
 
     bool run = true;
     while (run)
     {
-        displayMenu();
-        int choice = getChoice();
+        displayVaultMenu();
+        int choice = getVaultChoice();
         switch (choice)
         {
         case 1:cout<<"Add Credential Selected."<<endl;
+            vault.AddSecret();
             break;
 
         case 2:cout<<"View Credential Selected."<<endl;
+            vault.ViewSecret();
             break;
 
         case 3:cout<<"Search Credential Selected."<<endl;
+            vault.searchSecret();
             break;
 
         case 4:cout<<"Delete Credential Selected."<<endl;
+            vault.DeleteSecret();
             break;
 
-        case 5:cout<<"Exited..."<<endl;
+        case 5:cout<<"Edit Credential Selected."<<endl;
+            vault.editSecret();
+            break;
+            
+        case 6:cout<<"Logging Out..."<<endl;
             run = false;
             break;
 
