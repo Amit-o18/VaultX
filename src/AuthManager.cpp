@@ -78,7 +78,6 @@ bool AuthManager::verifyPass(string username)
     }
     int attempts = 3;
     string masterPass = "";
-    cin.ignore();
     while (attempts > 0)
     {
 

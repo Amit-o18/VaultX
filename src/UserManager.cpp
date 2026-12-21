@@ -16,10 +16,13 @@ bool UserManager::userExists(const string& username){
 }
 
 void UserManager::createUser(){
-    cin.ignore();
     string username;
     cout<<"Enter UserName: ";
     getline(cin,username);
+    if(username.empty()){
+        cout<<"Username cannot be empty.\n";
+        return;
+    }
     if(userExists(username)){
          cout << "User already exists!\n";
     }else{
@@ -40,8 +43,13 @@ void UserManager::createUser(){
 void UserManager::loginUser(){
     AuthManager A;
     string username;
+    
     cout<<"Enter username: ";
-    cin>>username;
+    getline(cin,username);
+    if(username.empty()){
+        cout<<"Username cannot be empty.\n";
+        return;
+    }
     if(userExists(username)){
         cout<<"User Found.."<<endl;
         if(A.verifyPass(username)){

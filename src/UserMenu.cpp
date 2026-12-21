@@ -16,7 +16,7 @@ void UserMenu::showMenu(){
 
         cout<<"Enter Your Choice: ";
         cin>>choice;
-        
+        cin.ignore(); // Ignore the newline character left in the buffer
         if (cin.fail()){
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
