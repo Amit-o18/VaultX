@@ -1,4 +1,5 @@
 #include <iostream>
+#include <limits>
 #include "../include/vaultMenu.h"
 #include "../include/Vault.h"
 using namespace std;
@@ -16,6 +17,14 @@ int VaultMenuUI::getVaultChoice()
     int choice;
     cout << "Enter Your Choice: ";
     cin >> choice;
+
+    if (cin.fail())
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return 0;
+    }
+
     return choice;
 }
 
