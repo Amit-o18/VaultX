@@ -241,9 +241,14 @@ void VaultMenu::searchSecret(){
     cin.ignore();
     cout<<"Enter the title to search: ";
     getline(cin,titleToSearch);
+    if(titleToSearch.empty()){
+        cout<<"Search title cannot be empty.\n";
+        return;
+    }
     bool found=false;
     for(auto &secret : vault["secrets"]){
-        if(secret["title"] == titleToSearch){
+        string title = secret["title"].get<string>();
+        if(title.find(titleToSearch) != string::npos){
             cout<<"Title: "<<secret["title"].get<string>()<<endl;
             cout<<"Category: "<<secret["category"].get<string>()<<endl;
             cout<<"Content:\n"<<secret["content"].get<string>()<<endl;
