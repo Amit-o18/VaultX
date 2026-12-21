@@ -1,4 +1,5 @@
 #include<iostream>
+#include <limits>
 #include "../include/UserMenu.h"
 #include "../include/UserManager.h"
 using namespace std;
@@ -16,6 +17,11 @@ void UserMenu::showMenu(){
         cout<<"Enter Your Choice: ";
         cin>>choice;
         
+        if (cin.fail()){
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            choice = 0; // Reset choice to an invalid value
+        }
         switch(choice){
             case 1:U.createUser();
             break;
@@ -28,7 +34,7 @@ void UserMenu::showMenu(){
             case 5: cout<<"Exited...";
             break;
             default:
-            cout<<"Invalid Choice!\nTry again.";
+            cout<<"Invalid Choice!\nTry again.\n";
         }
     }
 }
