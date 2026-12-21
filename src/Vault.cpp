@@ -225,5 +225,32 @@ void VaultMenu::editSecret(){
 
 
 void VaultMenu::searchSecret(){
-
+    ifstream file("data/"+username+"/vault.json");
+    if(!file.is_open()){
+        cout<<"Error: Unable to open vault file.\n";
+        return;
+    }
+    ordered_json vault;
+    file>>vault;
+    file.close();
+    if(vault["secrets"].empty()){
+        cout << "Vault is empty.\n";
+        return;
+    }
+    string titleToSearch;
+    cin.ignore();
+    cout<<"Enter the title to search: ";
+    getline(cin,titleToSearch);
+    bool found=false;
+    for(auto &secret : vault["secrets"]){
+        if(secret["title"] == titleToSearch){
+            cout<<"Title: "<<secret["title"].get<string>()<<endl;
+            cout<<"Category: "<<secret["category"].get<string>()<<endl;
+            cout<<"Content:\n"<<secret["content"].get<string>()<<endl;
+            found = true;
+        }
+    }
+    if(!found){
+        cout<<"Secret with the title '"<<titleToSearch<<"' not found.\n";
+    }
 }
