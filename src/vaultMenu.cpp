@@ -5,9 +5,9 @@ using namespace std;
 
 void VaultMenuUI::displayVaultMenu()
 {
-    cout << "--------------------\n--------------------";
-    cout << "\n      VaultX" << endl;
-    cout << "--------------------\n--------------------";
+    cout << "----------------------------------------";
+    cout << "\n              VaultX" << endl;
+    cout << "----------------------------------------";
     cout << "\n1. Add Credential\n2. View Credentials\n3. Search Credential\n4. Delete Credential\n5. Edit Credential\n6. Log Out\n";
 }
 
