@@ -2,6 +2,7 @@
 #include<fstream>
 #include "../include/Vault.h"
 #include "../include/json.hpp"
+#include "../include/Utils.h"
 using ordered_json = nlohmann::ordered_json;
 using namespace std;
 
@@ -245,10 +246,11 @@ void VaultMenu::searchSecret(){
         cout<<"Search title cannot be empty.\n";
         return;
     }
+    string key = toLower(titleToSearch);
     bool found=false;
     for(auto &secret : vault["secrets"]){
-        string title = secret["title"].get<string>();
-        if(title.find(titleToSearch) != string::npos){
+        string title = toLower(secret["title"].get<string>());
+        if(title.find(key) != string::npos){
             cout<<"Title: "<<secret["title"].get<string>()<<endl;
             cout<<"Category: "<<secret["category"].get<string>()<<endl;
             cout<<"Content:\n"<<secret["content"].get<string>()<<endl;
