@@ -70,5 +70,20 @@ void UserManager::deleteUser(){
     
 }
 void UserManager::listUsers(){
+    if(!fs::exists("data")){
+        cout<<"No users found.\n";
+        return;
+    }
 
+    int count = 0;
+    for(const auto& entry : fs::directory_iterator("data")){
+        if(entry.is_directory()){
+            count++;
+            cout<<count<<". "<<entry.path().filename().string()<<endl;
+        }
+    }
+
+    if(!count){
+        cout<<"No users found.\n";
+    }
 }
