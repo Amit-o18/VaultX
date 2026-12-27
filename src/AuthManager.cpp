@@ -102,7 +102,7 @@ bool AuthManager::verifyPass(string username)
                     std::this_thread::sleep_for(std::chrono::seconds(1));
                 }
                 cout << "\n";
-                attempts = 3;
+                return false;
             }
         }
     }
